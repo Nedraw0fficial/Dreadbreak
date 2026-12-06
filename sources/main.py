@@ -2,7 +2,7 @@
 #Auteurs : Louison GOULARD, Timothé CORMIER
 
 import pygame
-from settings import BG_COLOR, FPS, SCREEN_HEIGHT, SCREEN_WIDTH, UNIT
+from settings import BG_COLOR, FPS, SCREEN_HEIGHT, SCREEN_WIDTH
 
 
 def main():
