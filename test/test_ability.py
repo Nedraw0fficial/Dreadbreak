@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "sources"))
 
-from ability import Ability
+from ability import Ability, Dash
 
 
 class DummyAbility(Ability):
@@ -73,6 +73,30 @@ class TestAbility(unittest.TestCase):
         self.assertEqual(ab.level, ab.max_level)
         self.assertEqual(ab.level, 10)
         self.assertEqual(ab.progress, 0)
+
+
+class TestDash(unittest.TestCase):
+    def test_distance_levels_1_and_10(self):
+        dash = Dash()
+        dash.level = 1
+        self.assertAlmostEqual(dash.distance(), 1.0)
+
+        dash.level = 10
+        self.assertAlmostEqual(dash.distance(), 2.35)
+
+    def test_progress_needed_levels_1_and_9_and_total(self):
+        dash = Dash()
+        dash.level = 1
+        self.assertEqual(dash.progress_needed(), 10)
+
+        dash.level = 9
+        self.assertEqual(dash.progress_needed(), 26)
+
+        total = 0
+        for lvl in range(1, 10):
+            dash.level = lvl
+            total += dash.progress_needed()
+        self.assertEqual(total, 162)
 
 
 if __name__ == "__main__":
