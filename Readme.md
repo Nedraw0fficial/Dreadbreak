@@ -9,7 +9,7 @@ Roguelite en Python sur le thème « Santé et informatique » : un médecin de 
 
 ## Prérequis
 
-- Python 3.10 ou ultérieur
+- Python 3.10.11 ou ultérieur
 
 ## Installation
 
