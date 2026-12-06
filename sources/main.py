@@ -2,12 +2,7 @@
 #Auteurs : Louison GOULARD, Timothé CORMIER
 
 import pygame
-
-SCREEN_WIDTH = 1280
-SCREEN_HEIGHT = 720
-FPS = 60
-UNIT = 64
-BG_COLOR = (30, 30, 35)
+from settings import BG_COLOR, FPS, SCREEN_HEIGHT, SCREEN_WIDTH, UNIT
 
 
 def main():
