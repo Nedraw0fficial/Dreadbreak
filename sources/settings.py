@@ -1,6 +1,8 @@
 #Projet : Dreadbreak
 #Auteurs : Louison GOULARD, Timothé CORMIER
 
+import pygame
+
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 FPS = 60
@@ -10,3 +12,5 @@ BG_COLOR = (30, 30, 35)
 PLAYER_SPEED = 4.7 * UNIT
 PLAYER_SIZE = 40
 PLAYER_COLOR = (220, 220, 235)
+
+ABILITY_KEY = pygame.K_SPACE
