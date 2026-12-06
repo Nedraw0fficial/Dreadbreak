@@ -73,7 +73,7 @@ class Dash(Ability):
     def activate(self, player):
         self.active = True
         self.active_timer = self.duration
-        self.dash_direction = player.facing
+        self.dash_direction = player.facing.copy()
 
     def update_active(self, player, dt):
         if not self.active:

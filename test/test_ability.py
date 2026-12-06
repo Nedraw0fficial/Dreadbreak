@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "sources"))
 
+import pygame
 from ability import Ability, Dash
 
 
@@ -27,6 +28,11 @@ class DummyAbility(Ability):
 
     def activate(self, player):
         self.activations += 1
+
+
+class FakePlayer:
+    def __init__(self, facing):
+        self.facing = pygame.Vector2(facing)
 
 
 class TestAbility(unittest.TestCase):
@@ -97,6 +103,16 @@ class TestDash(unittest.TestCase):
             dash.level = lvl
             total += dash.progress_needed()
         self.assertEqual(total, 162)
+
+    def test_activate_copies_facing_vector(self):
+        player = FakePlayer((1, 0))
+        dash = Dash()
+        dash.activate(player)
+
+        player.facing.x = 0
+        player.facing.y = -1
+
+        self.assertEqual(dash.dash_direction, pygame.Vector2(1, 0))
 
 
 if __name__ == "__main__":

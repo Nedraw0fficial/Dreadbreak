@@ -2,6 +2,7 @@
 #Auteurs : Louison GOULARD, Timothé CORMIER
 
 import pygame
+from ability import Dash
 from player import Player
 from settings import BG_COLOR, FPS, SCREEN_HEIGHT, SCREEN_WIDTH
 
@@ -12,7 +13,7 @@ def main():
     pygame.display.set_caption("Dreadbreak")
     clock = pygame.time.Clock()
 
-    player = Player((SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2))
+    player = Player((SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2), Dash())
 
     running = True
     while running:
@@ -21,6 +22,7 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            player.handle_event(event)
 
         player.update(dt)
 
